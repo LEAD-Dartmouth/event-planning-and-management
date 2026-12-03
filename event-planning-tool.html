@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Planning a high-profile event</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+  --paper: #F3F6F4;
+  --surface: #FFFFFF;
+  --ink: #14231C;
+  --muted: #4A5B53;
+  --green: #00693E;
+  --green-ink: #FFFFFF;
+  --line: #CBD7D0;
+  --soft: #E6EEE9;
+  --mark-ink: #6B4A00;
+  --mark-bg: #FBF0D0;
+  --focus: #0B5CAD;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #0E1713;
+    --surface: #15221C;
+    --ink: #E7EFEA;
+    --muted: #A8B8AF;
+    --green: #5CC896;
+    --green-ink: #0A1A12;
+    --line: #2D3F36;
+    --soft: #1C2D25;
+    --mark-ink: #F0D58A;
+    --mark-bg: #2F2810;
+    --focus: #7DB6F2;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0E1713;
+  --surface: #15221C;
+  --ink: #E7EFEA;
+  --muted: #A8B8AF;
+  --green: #5CC896;
+  --green-ink: #0A1A12;
+  --line: #2D3F36;
+  --soft: #1C2D25;
+  --mark-ink: #F0D58A;
+  --mark-bg: #2F2810;
+  --focus: #7DB6F2;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+.wrap { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 2.75rem); letter-spacing: -0.01em; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.25rem; margin: 1.75rem 0 0.5rem; }
+.lede { color: var(--muted); max-width: 36rem; margin: 0.75rem 0 2rem; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: none; }
+
+/* Intake */
+.step-count { margin: 0 0 0.5rem; color: var(--muted); font-size: 0.95rem; }
+.bar { height: 4px; background: var(--soft); border-radius: 2px; margin-bottom: 1.75rem; overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--green); }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 0.5rem; }
+legend h2 { font-size: 1.6rem; }
+.hint { color: var(--muted); margin: 0 0 1rem; }
+.opts { display: grid; gap: 0.625rem; margin-top: 1.25rem; }
+.opt { position: relative; display: block; cursor: pointer; }
+.opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.opt span {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.9rem 1rem; min-height: 3.25rem;
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: 6px;
+}
+.opt span::before {
+  content: ""; flex: none; width: 1.15rem; height: 1.15rem;
+  border: 2px solid var(--muted); border-radius: 50%;
+}
+.opt input:checked + span { border-color: var(--green); background: var(--soft); }
+.opt input:checked + span::before { border-color: var(--green); background: radial-gradient(var(--green) 45%, transparent 50%); }
+.opt input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.extra { display: flex; align-items: center; gap: 0.75rem; margin-top: 1rem; padding: 0.25rem 0; cursor: pointer; }
+.extra input { width: 1.25rem; height: 1.25rem; accent-color: var(--green); margin: 0; }
+.nav { display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; gap: 1rem; }
+button { font: inherit; cursor: pointer; }
+.primary {
+  background: var(--green); color: var(--green-ink); border: 0; border-radius: 6px;
+  padding: 0.75rem 1.5rem; font-weight: 600; min-height: 3rem;
+}
+.primary:disabled { opacity: 0.45; cursor: not-allowed; }
+.link {
+  background: none; border: 0; padding: 0.5rem 0; color: var(--green);
+  text-decoration: underline; text-underline-offset: 3px; font-weight: 500;
+}
+
+/* Results */
+.note {
+  background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--green);
+  border-radius: 6px; padding: 1rem 1.25rem; margin: 1.25rem 0 0;
+}
+.note p { margin: 0; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1.25rem; margin-top: 1.5rem; }
+.panel h3 { margin-top: 0; }
+dl.answers { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1.25rem; margin: 0.75rem 0 0.5rem; }
+dl.answers dt { color: var(--muted); }
+dl.answers dd { margin: 0; font-weight: 500; }
+.people { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 0.75rem; }
+.people li { padding-left: 0; }
+.people strong { display: block; }
+.people span { color: var(--muted); }
+.progress { margin: 2rem 0 0; font-weight: 500; }
+
+.timeline { position: relative; margin-top: 1.5rem; padding-left: 1.75rem; }
+.timeline::before { content: ""; position: absolute; left: 0.45rem; top: 0.6rem; bottom: 0.6rem; width: 2px; background: var(--line); }
+.phase { position: relative; padding: 1rem 0 0.5rem; }
+.phase::before {
+  content: ""; position: absolute; left: -1.75rem; top: 1.5rem;
+  width: 0.95rem; height: 0.95rem; border-radius: 50%;
+  background: var(--paper); border: 3px solid var(--green);
+}
+.phase > h2 { margin-bottom: 0.25rem; }
+.phase .sub { color: var(--muted); margin: 0 0 0.75rem; }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.625rem; }
+.checks li { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.checks label { display: grid; grid-template-columns: 1.5rem 1fr; gap: 0.75rem; padding: 0.9rem 1rem; cursor: pointer; align-items: start; }
+.checks input[type="checkbox"] { width: 1.25rem; height: 1.25rem; margin: 0.2rem 0 0; accent-color: var(--green); }
+.checks .t { font-weight: 600; display: block; }
+.checks .n { display: block; color: var(--muted); margin-top: 0.2rem; }
+.checks input:checked ~ div .t { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--muted); }
+.tag {
+  display: inline-block; margin-top: 0.45rem; padding: 0.1rem 0.55rem;
+  background: var(--mark-bg); color: var(--mark-ink); border-radius: 999px; font-size: 0.85rem; font-weight: 500;
+}
+
+/* Reference material */
+.ref { margin-top: 3rem; }
+.ref > h2 { margin-bottom: 0.25rem; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; margin-top: 0.625rem; }
+summary { padding: 0.9rem 1rem; font-weight: 600; cursor: pointer; }
+details .body { padding: 0 1rem 1rem; }
+.lbl { color: var(--muted); font-size: 0.95rem; margin: 1rem 0 0.25rem; font-weight: 500; }
+blockquote { margin: 0; padding: 0.25rem 0 0.25rem 1rem; border-left: 3px solid var(--line); }
+blockquote p { margin: 0 0 0.75rem; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.two ul { margin: 0.25rem 0 0; padding-left: 1.2rem; }
+.two li { margin-bottom: 0.25rem; }
+.fine { color: var(--muted); font-size: 0.95rem; margin-top: 2.5rem; }
+@media (max-width: 36rem) {
+  .two { grid-template-columns: 1fr; }
+  dl.answers { grid-template-columns: 1fr; gap: 0; }
+  dl.answers dd { margin-bottom: 0.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+@media print {
+  .nav, .link, .progress { display: none; }
+  body { background: #fff; color: #000; }
+  details { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Planning a high-profile event</h1>
+    <p class="lede">Answer a few short questions and get a checklist shaped to your event. Everything here is a prompt to consider, not a requirement.</p>
+  </header>
+  <div id="app"></div>
+</main>
+
+<script>
+(function () {
+  var ONES = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+  var TENS = ['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+  function words(n) {
+    if (n < 20) return ONES[n];
+    var t = Math.floor(n / 10), o = n % 10;
+    return TENS[t] + (o ? '-' + ONES[o] : '');
+  }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  var QUESTIONS = [
+    { key: 'planner', short: 'Planning as', q: 'Who is planning this event?', opts: [
+      ['studentorg', 'A student organization'],
+      ['facstaff', 'Faculty, staff, or a department'] ] },
+    { key: 'format', short: 'Format', q: 'How will the event take place?', opts: [
+      ['inperson', 'In person'],
+      ['virtual', 'Virtual'],
+      ['hybrid', 'Both, in person and online'] ] },
+    { key: 'audience', short: 'Open to', q: 'Who is the event open to?', opts: [
+      ['public', 'The public'],
+      ['community', 'The Dartmouth community'],
+      ['students', 'Students only'] ],
+      extra: { key: 'registration', label: 'Registration is required' } },
+    { key: 'size', short: 'Expected attendance', q: 'About how many people do you expect?', opts: [
+      ['small', 'Fewer than fifty'],
+      ['medium', 'Fifty to two hundred'],
+      ['large', 'More than two hundred'] ] },
+    { key: 'guest', short: 'Guest', q: 'Will there be an outside guest or speaker?', opts: [
+      ['none', 'No, the speakers are from Dartmouth'],
+      ['outside', 'Yes, an outside guest'],
+      ['high', 'Yes, a high-profile guest, or one who has drawn protests before'] ] },
+    { key: 'risk', short: 'Protest or disruption', q: 'Do you expect protest or disruption?', hint: 'A guess is fine. You can change your answers at any time.', opts: [
+      ['unlikely', 'I do not expect it'],
+      ['possible', 'It is possible, or I am not sure'],
+      ['likely', 'It is likely, or I have heard about plans'] ] },
+    { key: 'qa', short: 'Q&A', q: 'Will there be a Q&A?', opts: [
+      ['no', 'No'],
+      ['yes', 'Yes'],
+      ['unsure', 'Not sure yet'] ] }
+  ];
+
+  var PHASES = [
+    { id: 'before', title: 'Before the event', sub: 'Planning and preparation' },
+    { id: 'opening', title: 'Opening the event', sub: 'Setting the tone' },
+    { id: 'disruption', title: 'If a disruption happens', sub: 'Know the sequence before you need it' },
+    { id: 'after', title: 'After the event', sub: 'Learning from it' }
+  ];
+
+  var inP = function (a) { return a.format !== 'virtual'; };
+  var virt = function (a) { return a.format !== 'inperson'; };
+  var hasGuest = function (a) { return a.guest !== 'none'; };
+  var hi = function (a) { return a.guest === 'high'; };
+  var riskAny = function (a) { return a.risk !== 'unlikely'; };
+  var riskHigh = function (a) { return a.risk === 'likely'; };
+  var big = function (a) { return a.size === 'large'; };
+  var pub = function (a) { return a.audience === 'public'; };
+  var qa = function (a) { return a.qa !== 'no'; };
+  var org = function (a) { return a.planner === 'studentorg'; };
+  var always = function () { return true; };
+  var elevated = function (a) { return hi(a) || riskHigh(a); };
+
+  var ITEMS = [
+    /* Before the event */
+    { phase: 'before', show: always, hot: elevated,
+      t: 'Talk it through early with the right people',
+      n: function (a) {
+        return org(a)
+          ? 'Consider checking in with your sponsoring unit advisor early. They can help you decide whether to bring in CEEL, Conferences and Events, or the Department of Safety and Security (DOSS).'
+          : 'Consider reaching out to the Director of CEEL, Conferences and Events, and DOSS early to talk through concerns, best practices, logistics, and whether to assign security or Open Expression Facilitators.';
+      } },
+    { phase: 'before', show: always,
+      t: 'Review the difference between dissent and disruption',
+      n: 'Dissent might distract but does not stop the program. Disruption interferes with the orderly process of the event or with anyone’s ability to speak, hear, or be heard. Examples are at the bottom of this page.' },
+    { phase: 'before', show: always, hot: function (a) { return pub(a) && (hi(a) || riskAny(a)); },
+      t: 'Think about who the event is for',
+      n: function (a) {
+        return 'Consider whether it should be open to the public, to Dartmouth only, or to students only. ' + (a.registration
+          ? 'Since registration is required, you may want to let students register first.'
+          : 'You may also want to ask attendees to register, and let students register first.');
+      } },
+    { phase: 'before', show: hasGuest, hot: hi,
+      t: 'Look into the guest’s recent public appearance history',
+      n: 'Consider asking the guest, their agent, or their agency whether there have been protests, threats, or negative op-eds, and whether Dartmouth should be concerned about disruption. If there is a contract, you may want to review it for security requirements.' },
+    { phase: 'before', show: hi, hot: hi,
+      t: 'Consider connecting DOSS with the guest’s security team',
+      n: 'If the guest travels with security, it may help to introduce that team to DOSS and Hanover Police ahead of the event.' },
+    { phase: 'before', show: inP, hot: function (a) { return riskAny(a) || hi(a) || big(a); },
+      t: 'Think about whether the venue can be managed or secured',
+      n: 'DOSS can help you work through this. Consider whether to restrict items such as liquids, signs, and bags, and check with the guest’s security team if relevant.' },
+    { phase: 'before', show: always, hot: riskAny,
+      t: 'Share expectations before the event',
+      n: function (a) {
+        return 'Consider stating your rules of engagement in advertising, on fliers, and in emails to ' + (a.registration ? 'registrants' : 'attendees') + '. Examples include no bags, no liquids, questions submitted in advance, or no entry after the event begins. A sample email is below.';
+      } },
+    { phase: 'before', show: inP,
+      t: 'Assign roles to staff',
+      n: 'Consider who will manage entrances, who will make sure attendees follow entry policies, and who will be the first to respond to a disruption. You may want to tell DOSS and any Open Expression Facilitators who those people are.' },
+    { phase: 'before', show: always,
+      t: function (a) {
+        return qa(a)
+          ? 'Choose who reads the scripts for the start, a disruption, and the Q&A'
+          : 'Choose who reads the scripts for the start and for a disruption';
+      },
+      n: 'Sample language is below. Consider deciding in advance who will read each one and from where, such as the moderator at the podium.' },
+    { phase: 'before', show: always,
+      t: 'Decide what you are willing to tolerate, and for how long',
+      n: function (a) {
+        return hasGuest(a)
+          ? 'Some guests want to engage with people who push back. You may want to ask your guest how much back and forth they would welcome.'
+          : 'Consider how much back and forth you and your speakers would accept before moving on with the program.';
+      } },
+    { phase: 'before', show: function (a) { return riskAny(a) || hi(a) || pub(a); }, hot: riskAny,
+      t: 'Keep an eye out for planned protests',
+      n: function (a) {
+        return 'As the date gets closer, consider having someone browse social media and campus bulletin boards. If anything concerns you, you may want to talk with ' + (org(a) ? 'your sponsoring unit advisor, CEEL, or DOSS.' : 'CEEL or DOSS.');
+      } },
+    { phase: 'before', show: function (a) { return inP(a) && (riskAny(a) || hi(a) || big(a) || pub(a)); }, hot: function (a) { return riskHigh(a) || hi(a); },
+      t: 'Ask whether Open Expression Facilitators make sense',
+      n: 'Open Expression Facilitators are viewpoint neutral observers who attend qualifying events. They can address disruptions and offer guidance on policy. CEEL can tell you whether your event qualifies.' },
+    { phase: 'before', show: function (a) { return inP(a) && (riskAny(a) || hi(a) || big(a)); }, hot: function (a) { return riskHigh(a) || hi(a); },
+      t: 'Consider asking DOSS to staff the event',
+      n: 'DOSS can assign staff at your request, or after its own assessment. If you ask, it helps to be specific about what you need, such as staff at entrances or clear aisles.' },
+
+    /* Q&A group */
+    { phase: 'before', group: 'Planning the Q&A', show: qa,
+      t: 'Decide how questions will be asked',
+      n: 'Consider whether questions will be submitted and screened before the event, whether specific people will be invited to ask, and whether you will use one queue or several.' },
+    { phase: 'before', group: 'Planning the Q&A', show: function (a) { return qa(a) && inP(a); },
+      t: 'Consider mic runners',
+      n: 'Will runners bring the microphone and hold it while someone asks? You may want to name one person to manage the microphones.' },
+    { phase: 'before', group: 'Planning the Q&A', show: qa,
+      t: 'Think about how you would handle someone who takes more than their share of time',
+      n: 'Monopolizing the Q&A can become a disruption. Setting expectations before the Q&A begins, such as one question at a time, gives you something to point back to.' },
+
+    /* Virtual group */
+    { phase: 'before', group: 'Setting up a virtual event', show: virt,
+      t: 'Consider registration and a cap on attendance',
+      n: function (a) {
+        return a.registration
+          ? 'You plan to require registration. Consider how many people you can comfortably host.'
+          : 'Decide whether people should register and how many you can comfortably host.';
+      } },
+    { phase: 'before', group: 'Setting up a virtual event', show: virt,
+      t: 'Decide how much interaction you want',
+      n: 'Think about whether there will be a Q&A, how much participants can say or show, and what that looks like in practice.' },
+    { phase: 'before', group: 'Setting up a virtual event', show: virt,
+      t: 'Learn the host controls on your platform',
+      n: 'If you use Zoom, consider reviewing Host Tools, setting limits on participation and interaction, and learning how to remove a participant. The same steps apply on other platforms.' },
+    { phase: 'before', group: 'Setting up a virtual event', show: virt,
+      t: 'Consider naming a co-host',
+      n: 'A co-host can monitor the discussion, preview and collate questions, and remove participants if warranted.' },
+    { phase: 'before', group: 'Setting up a virtual event', show: virt,
+      t: 'Consider a test run', n: 'Try the setup with staff or peers only before the event.' },
+
+    /* Opening the event */
+    { phase: 'opening', show: inP,
+      t: 'Connect with anyone assigned to support the event',
+      n: 'If Open Expression Facilitators, DOSS, or Hanover Police will be on site, consider meeting them before the event to agree on protocols.' },
+    { phase: 'opening', show: always,
+      t: 'Share expectations at the start',
+      n: 'Consider reading a short statement that reminds attendees of Dartmouth’s commitment to free expression and peaceful dissent, and asks them not to interfere with the program. Sample language is below.' },
+    { phase: 'opening', show: qa,
+      t: 'Set expectations again before the Q&A',
+      n: 'A short preamble can set the tone and explain how questions will work. Sample language is below.' },
+
+    /* If a disruption happens */
+    { phase: 'disruption', show: always,
+      t: 'If there is an imminent threat, call 911',
+      n: 'That includes a threat of violence, a weapon, or someone at risk of physical harm.' },
+    { phase: 'disruption', show: always,
+      t: 'Be patient',
+      n: 'It can take several minutes to de-escalate a disruption.' },
+    { phase: 'disruption', show: always,
+      t: 'Acknowledge the disruption and ask for it to stop',
+      n: 'Note that you would like to move on with the program, and mention that there will be time for questions if that applies. Sample language is below.' },
+    { phase: 'disruption', show: always,
+      t: 'Speak to the audience too',
+      n: 'Ask people to be patient and not to engage with those disrupting the event. The goal is to resolve it and move forward.' },
+    { phase: 'disruption', show: inP,
+      t: 'If it continues and there is no imminent threat, call DOSS at (603) 646-4000',
+      n: 'Consider having a staff member brief DOSS when they arrive. DOSS will try to quell the disruption and may check with you before removal is pursued. DOSS cannot physically remove people, and contacts law enforcement if needed.' },
+    { phase: 'disruption', show: inP,
+      t: 'Know how the response usually moves',
+      n: 'A designated staff member or Open Expression Facilitator speaks first. If that does not work, DOSS steps in. Hanover Police may step in last, and arrest is at law enforcement’s discretion.' },
+    { phase: 'disruption', show: virt,
+      t: 'On a virtual event, lean on your co-host',
+      n: 'Your co-host can remove a participant if warranted while you speak to the rest of the attendees.' },
+
+    /* After the event */
+    { phase: 'after', show: always,
+      t: 'Debrief',
+      n: function (a) {
+        return 'Consider meeting with your staff' + (org(a) ? ', your sponsoring unit advisor, ' : ', ') + 'DOSS, and the Director of CEEL to note challenges and areas for improvement.';
+      } }
+  ];
+
+  var SAMPLES = [
+    { title: 'At the start of the event', blocks: [
+      { label: 'Option one', text: 'Good [morning/afternoon/evening]. Thank you so much for being here. Dartmouth has a long-standing commitment to free expression and dissent, which means we actively encourage open discourse, the free exchange of ideas, and sometimes uncomfortable conversations, even when viewpoints differ. With that, we are asking attendees to make a concerted effort to be understanding, kind, empathetic, and respectful towards and with one another and our guest(s). Thank you.' },
+      { label: 'Option two', text: 'Good [morning/afternoon/evening]. As a reminder, Dartmouth is committed to protecting free expression and peaceful dissent. With that, we would ask that you do not interfere or disrupt today’s program, which would include preventing attendees from seeing or hearing our guest and moderator(s) and/or interfering with our guest and moderator(s) ability to speak or be heard.' } ] },
+    { title: 'Responding to a disruption', blocks: [
+      { label: 'A first response', text: 'Hello, we would like to move forward with this program and ask that you stop this disruption immediately. If you would like to ask a question at the end of the program, there will be time to do that. Otherwise, we’d ask that you please consider the rest of the attendees and consider an alternate means of expressing dissent.' },
+      { label: 'If no facilitator or DOSS is on site', text: '[Introduce yourself], we would like to move forward with this program and ask that you please stop this disruption immediately. If you choose not to leave or stop the disruption, we will have to request the Department of Safety and Security or Law Enforcement remove you. And arrest is at law enforcement’s discretion.' },
+      { label: 'If an Open Expression Facilitator is on site', text: '[Introduce yourself], we would like to move forward with this program and ask that you please stop this disruption immediately. If you choose not to leave or stop the disruption, we’re concerned you may be escorted out and/or subject to discipline or arrest and we would really like to prevent that.' },
+      { label: 'To the audience', text: 'Please be patient and do not engage with those disrupting the event. Our goal is to resolve this and move forward with the program.' } ] },
+    { title: 'Before the Q&A', blocks: [
+      { label: 'Preamble', text: 'We’re ready to move into the Q&A portion of the program. First, a heartfelt thank you to [Guest Speaker’s Name] for being here and sharing [“their time,” “their powerful perspective,” “their personal story,” “their expertise on this complex issue”] with us today.\n\nThe topics we’ve been discussing can feel deeply personal for many of us, and it’s completely normal for strong feelings to surface. That’s okay, and it’s exactly why we’re creating this space. To make sure everyone, including our guest(s), feels respected and heard, let’s agree on a few simple guidelines.\n\nPlease direct your questions to [Guest Speaker’s Name] and speak from your own experience rather than making statements or attacks. One question at a time, with no pile-ons or immediate follow-ups. If something feels intense, you’re welcome to step out or speak with one of our support folks. Our shared goal is understanding.' },
+      { label: 'Process', text: 'We have microphones at the sides of the room [or “raise your hand and a runner will bring you one”]. Please start with your name if you’d like, then your question.\n\nWith that, let’s open the floor. Who has the first question for [Guest Speaker’s Name]?' } ] },
+    { title: 'Email to attendees before the event', blocks: [
+      { label: 'Message', text: 'Dear [Attendees],\n\nWe’re glad you’ll be joining us at [name of event/program] on [date] at [location]. Because events like this can touch on topics people feel strongly about, we want to share a few expectations ahead of time so that every attendee and guest feels free to speak and welcome to participate.\n\nDartmouth has a long-standing commitment to free expression, which means we encourage open conversation, including conversations that can be uncomfortable, even when viewpoints differ. At the same time, we ask everyone to help keep the event productive and respectful.\n\n[Optional: add practical details here, such as entry and bag policies, how questions will be taken, accessibility information, and what to expect at the door.]' },
+      { label: 'Closing', text: 'These expectations are not about limiting speech. They’re about protecting it. Free expression thrives best when everyone can actually be heard.\n\nWe look forward to a thoughtful and engaging event. If you have any questions about the event or these expectations beforehand, please reply to this email or reach out to [insert contact].\n\nWarmly,\n\n[Your name]' } ] }
+  ];
+
+  var app = document.getElementById('app');
+  var step = 0;
+  var answers = {};
+
+  function val(x, a) { return typeof x === 'function' ? x(a) : x; }
+  function labelFor(key, v) {
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      if (QUESTIONS[i].key === key) {
+        for (var j = 0; j < QUESTIONS[i].opts.length; j++) if (QUESTIONS[i].opts[j][0] === v) return QUESTIONS[i].opts[j][1];
+      }
+    }
+    return '';
+  }
+  function paras(text) {
+    return text.split('\n\n').map(function (p) { return '<p>' + p + '</p>'; }).join('');
+  }
+
+  function renderQuestion() {
+    var q = QUESTIONS[step];
+    var pct = ((step + 1) / QUESTIONS.length) * 100;
+    var opts = q.opts.map(function (o) {
+      return '<label class="opt"><input type="radio" name="' + q.key + '" value="' + o[0] + '"' + (answers[q.key] === o[0] ? ' checked' : '') + '><span>' + o[1] + '</span></label>';
+    }).join('');
+    var extra = q.extra ? '<label class="extra"><input type="checkbox" id="extra-box"' + (answers[q.extra.key] ? ' checked' : '') + '><span>' + q.extra.label + '</span></label>' : '';
+    app.innerHTML =
+      '<p class="step-count">Question ' + words(step + 1) + ' of ' + words(QUESTIONS.length) + '</p>' +
+      '<div class="bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div>' +
+      '<fieldset><legend><h2 id="focus-target" tabindex="-1">' + q.q + '</h2></legend>' +
+      (q.hint ? '<p class="hint">' + q.hint + '</p>' : '') +
+      '<div class="opts">' + opts + '</div>' + extra + '</fieldset>' +
+      '<div class="nav">' + (step > 0 ? '<button type="button" class="link" id="back">Back</button>' : '<span></span>') +
+      '<button type="button" class="primary" id="next"' + (answers[q.key] ? '' : ' disabled') + '>' + (step === QUESTIONS.length - 1 ? 'Show my checklist' : 'Next') + '</button></div>';
+
+    var next = document.getElementById('next');
+    Array.prototype.forEach.call(app.querySelectorAll('input[type="radio"]'), function (r) {
+      r.addEventListener('change', function () { answers[q.key] = r.value; next.disabled = false; });
+    });
+    next.addEventListener('click', function () {
+      if (!answers[q.key]) return;
+      if (step < QUESTIONS.length - 1) { step++; renderQuestion(); } else { renderResults(); }
+    });
+    var box = document.getElementById('extra-box');
+    if (box) box.addEventListener('change', function () { answers[q.extra.key] = box.checked; });
+    var back = document.getElementById('back');
+    if (back) back.addEventListener('click', function () { step--; renderQuestion(); });
+    focusTarget();
+  }
+
+  function focusTarget() {
+    var el = document.getElementById('focus-target');
+    if (el) { try { el.focus({ preventScroll: false }); } catch (e) { el.focus(); } }
+  }
+
+  function peopleList(a) {
+    var list = [];
+    if (org(a)) list.push(['Your sponsoring unit advisor', 'The best first stop. They can help you decide who else to bring in.']);
+    list.push(['The Director of CEEL', 'For a conversation about your plans, and to ask whether your event qualifies for Open Expression Facilitators.']);
+    if (inP(a) || riskAny(a) || hi(a)) list.push(['The Department of Safety and Security (DOSS)', 'For venue, entrances, and staffing. For a disruption during the event, call (603) 646-4000.']);
+    if (!org(a) && (inP(a) && (big(a) || hi(a) || pub(a)))) list.push(['Conferences and Events', 'For logistics, space, and assigning support.']);
+    return list;
+  }
+
+  function renderResults() {
+    var a = answers;
+    var items = ITEMS.filter(function (it) { return it.show(a); });
+    var total = items.length;
+
+    var ans = QUESTIONS.map(function (q) {
+      return '<dt>' + q.short + '</dt><dd>' + labelFor(q.key, a[q.key]) + (q.extra && a[q.extra.key] ? ', registration required' : '') + '</dd>';
+    }).join('');
+
+    var people = peopleList(a).map(function (p) {
+      return '<li><strong>' + p[0] + '</strong><span>' + p[1] + '</span></li>';
+    }).join('');
+
+    var phasesHtml = PHASES.map(function (ph) {
+      var inPhase = items.filter(function (it) { return it.phase === ph.id; });
+      if (!inPhase.length) return '';
+      var out = '<section class="phase"><h2>' + ph.title + '</h2><p class="sub">' + ph.sub + '</p>';
+      var currentGroup = null, open = false;
+      inPhase.forEach(function (it, idx) {
+        var g = it.group || null;
+        if (g !== currentGroup || idx === 0) {
+          if (open) out += '</ul>';
+          if (g) out += '<h3>' + g + '</h3>';
+          out += '<ul class="checks">';
+          open = true; currentGroup = g;
+        }
+        var hot = it.hot && it.hot(a);
+        out += '<li><label><input type="checkbox"><div><span class="t">' + val(it.t, a) + '</span><span class="n">' + val(it.n, a) + '</span>' +
+          (hot ? '<span class="tag">Worth a close look for this event</span>' : '') + '</div></label></li>';
+      });
+      if (open) out += '</ul>';
+      return out + '</section>';
+    }).join('');
+
+    var samples = SAMPLES.map(function (s) {
+      return '<details><summary>' + s.title + '</summary><div class="body">' + s.blocks.map(function (b) {
+        return '<p class="lbl">' + b.label + '</p><blockquote>' + paras(b.text) + '</blockquote>';
+      }).join('') + '</div></details>';
+    }).join('');
+
+    app.innerHTML =
+      '<h2 id="focus-target" tabindex="-1">Your checklist</h2>' +
+      '<div class="note"><p>These are prompts to think through, not requirements. CEEL is glad to talk any of it over with you.</p></div>' +
+      '<div class="panel"><h3>Your answers</h3><dl class="answers">' + ans + '</dl>' +
+      '<button type="button" class="link" id="change">Change my answers</button></div>' +
+      '<div class="panel"><h3>People worth talking with</h3><ul class="people">' + people + '</ul></div>' +
+      '<p class="progress" id="progress" aria-live="polite"></p>' +
+      '<div class="timeline">' + phasesHtml + '</div>' +
+      '<section class="ref"><h2>Sample language</h2><p class="lede" style="margin-bottom:0.5rem">Adapt anything below to fit your event. Bracketed text is for you to fill in.</p>' + samples + '</section>' +
+      '<section class="ref"><h2>Dissent or disruption?</h2>' +
+      '<p class="lede" style="margin-bottom:0.5rem">Dissent is expression that does not obstruct, disrupt, or threaten anyone or the functioning of the event. Disruption interferes with the orderly process of an event or keeps guests, attendees, or hosts from speaking, hearing, or being heard.</p>' +
+      '<div class="panel two"><div><h3 style="margin-top:0">Examples of dissent</h3><ul>' +
+      '<li>Holding up cards, signs, or flags, as long as they are not affixed, do not make a direct threat, and do not block anyone’s view</li>' +
+      '<li>Putting tape over the mouth</li>' +
+      '<li>Staging a walk-out that does not disrupt or obstruct</li>' +
+      '<li>Turning one’s back on the speakers</li>' +
+      '<li>Alternative programming</li>' +
+      '<li>Any other action that does not prevent the event from proceeding</li></ul></div>' +
+      '<div><h3 style="margin-top:0">Examples of disruption</h3><ul>' +
+      '<li>Chanting, yelling, or clapping</li>' +
+      '<li>“Shouting down”</li>' +
+      '<li>A “heckler’s veto”</li>' +
+      '<li>Blocking others’ ability to see or watch the event</li>' +
+      '<li>Preventing attendees or guests from entering or leaving the venue</li>' +
+      '<li>Not abiding by host expectations or requirements</li></ul></div></div>' +
+      '<p class="fine">Civil disobedience is not protected and may result in removal, disciplinary action, and arrest. Dissent can become disruption, for example when a walk-out turns into blocking the entrance, or when people holding signs begin to yell or move to where they block the view.</p></section>' +
+      '<p class="fine">This checklist offers suggestions drawn from Dartmouth’s event planning and disruption management guidance. It does not replace college policy or advice from CEEL and DOSS.</p>';
+
+    var progress = document.getElementById('progress');
+    function updateProgress() {
+      var done = app.querySelectorAll('.checks input:checked').length;
+      progress.textContent = cap(words(done)) + ' of ' + words(total) + ' prompts checked off';
+    }
+    updateProgress();
+    Array.prototype.forEach.call(app.querySelectorAll('.checks input'), function (c) { c.addEventListener('change', updateProgress); });
+    document.getElementById('change').addEventListener('click', function () { step = 0; renderQuestion(); });
+    focusTarget();
+    window.scrollTo(0, 0);
+  }
+
+  renderQuestion();
+})();
+</script>
+</body>
+</html>
